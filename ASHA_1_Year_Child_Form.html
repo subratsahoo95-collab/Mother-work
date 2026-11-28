@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHA Incentive Provision for Full Immunization (1 Year) - 100 Rupees</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700&display=swap');
+
+  :root {
+    --primary: #2b6cb0;
+    --primary-dark: #1a365d;
+    --bg: #f7fafc;
+    --card: #ffffff;
+    --text: #2d3748;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, 'Noto Sans Oriya', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* ==================== SCREEN ENTRY UI ==================== */
+  .screen-ui {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .header-card {
+    text-align: center;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 18px;
+  }
+
+  .top-bar-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    background: #edf2f7;
+    padding: 4px;
+    border-radius: 8px;
+    gap: 4px;
+  }
+
+  .lang-btn {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: #4a5568;
+    font-size: 0.9rem;
+  }
+
+  .lang-btn.active {
+    background: var(--primary);
+    color: white;
+  }
+
+  h1.app-title {
+    font-size: 1.25rem;
+    color: var(--primary-dark);
+    margin: 0;
+    text-align: left;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    text-align: left;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #4a5568;
+  }
+
+  input, select {
+    padding: 11px 12px;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    outline: none;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--primary);
+  }
+
+  .card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 18px;
+  }
+
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .form-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dose-section {
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .dose-group-title {
+    font-size: 0.88rem;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin: 10px 0 8px 0;
+  }
+
+  .dose-group-title:first-child {
+    margin-top: 0;
+  }
+
+  .dose-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .dose-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 650px) {
+    .dose-grid-3, .dose-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dose-hint {
+    font-size: 0.78rem;
+    color: #4a5568;
+    margin-top: 4px;
+  }
+
+  .calc-box {
+    background: #ebf8ff;
+    border: 2px solid #90cdf4;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: bold;
+    color: var(--primary-dark);
+  }
+
+  .calc-total {
+    font-size: 1.25rem;
+    color: #2f855a;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: white;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(43, 108, 176, 0.2);
+  }
+
+  .btn:active { transform: scale(0.99); }
+  .btn-print { background-color: #2f855a; margin-bottom: 16px; }
+  .btn-clear-all {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table.screen-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+  }
+
+  table.screen-table th, table.screen-table td {
+    border: 1px solid #cbd5e0;
+    padding: 9px 10px;
+    text-align: left;
+    font-size: 0.88rem;
+  }
+
+  table.screen-table th {
+    background-color: #edf2f7;
+    font-size: 0.84rem;
+  }
+
+  .btn-del {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .btn-edit {
+    background: #3182ce;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 4px;
+  }
+
+  /* ==================== EXACT PRINT FORMAT ==================== */
+  .print-only-sheet {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: A4 landscape;
+      margin: 8mm 10mm;
+    }
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: #000000 !important;
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+    .screen-ui {
+      display: none !important;
+    }
+    .print-only-sheet {
+      display: block !important;
+      width: 100%;
+    }
+    .p-main-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+    }
+    .p-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 7px;
+      font-size: 10.5px;
+      font-weight: bold;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .p-meta-field {
+      border-bottom: 1px solid #000;
+      display: inline-block;
+      min-width: 90px;
+      padding: 0 6px;
+      text-align: center;
+    }
+    table.exact-print-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    table.exact-print-table th,
+    table.exact-print-table td {
+      border: 1px solid #000000;
+      padding: 2.5px 2px;
+      font-size: 8.8px;
+      vertical-align: middle;
+      text-align: center;
+      word-wrap: break-word;
+      color: #000;
+    }
+    table.exact-print-table th {
+      font-weight: bold;
+      line-height: 1.18;
+      background-color: #ffffff !important;
+      padding: 4px 2px;
+    }
+    table.exact-print-table td {
+      height: 23px;
+    }
+    table.exact-print-table td.left-align {
+      text-align: left;
+      padding-left: 4px;
+    }
+    .p-cert-line {
+      margin-top: 12px;
+      font-size: 11px;
+      line-height: 1.65;
+      color: #000;
+    }
+    .p-underline {
+      display: inline-block;
+      border-bottom: 1px solid #000;
+      min-width: 150px;
+      text-align: center;
+      font-weight: bold;
+      padding: 0 6px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. EASY-TO-READ SCREEN UI ==================== -->
+<div class="screen-ui">
+
+  <!-- Header & Register Details -->
+  <div class="header-card">
+    <div class="top-bar-flex">
+      <h1 class="app-title" id="t_app_title">ASHA Incentive Provision for Full Immunization (1 Year) - 100 Rupees</h1>
+      <div class="lang-toggle">
+        <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+        <button type="button" class="lang-btn" id="btnOr" onclick="setLang('or')">ଓଡ଼ିଆ (Odia)</button>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="form-group">
+        <label id="t_lbl_asha">ASHA Name</label>
+        <input type="text" id="metaAsha" placeholder="Enter ASHA Name" oninput="saveMeta()">
+      </div>
+      <div class="form-group">
+        <label id="t_lbl_sc">S/C Name (Sub Centre)</label>
+        <input type="text" id="metaSc" placeholder="Enter Sub Centre" oninput="saveMeta()">
+      </div>
+      <div class="form-group">
+        <label id="t_lbl_village">Village Name</label>
+        <input type="text" id="metaVillage" placeholder="Enter Village" oninput="saveMeta()">
+      </div>
+      <div class="form-group">
+        <label id="t_lbl_month">Month & Year</label>
+        <input type="month" id="metaMonthYear" onchange="saveMeta()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Child Entry Card -->
+  <div class="card">
+    <h3 style="margin-top:0; color: var(--primary-dark);" id="t_card_title">Add Child Immunization Entry (1 Year)</h3>
+    <input type="hidden" id="editId" value="">
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label id="t_lbl_cid">1. Child ID</label>
+        <input type="text" id="inChildId" placeholder="Enter Child ID">
+      </div>
+      <div class="form-group">
+        <label id="t_lbl_dob">2. Date of Birth</label>
+        <input type="date" id="inDob">
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label id="t_lbl_mname">3. Mother Name *</label>
+        <input type="text" id="inMotherName" placeholder="Enter Mother Name">
+      </div>
+      <div class="form-group">
+        <label id="t_lbl_fname">4. Father Name</label>
+        <input type="text" id="inFatherName" placeholder="Enter Father Name">
+      </div>
+    </div>
+
+    <div class="dose-section">
+      <div class="dose-group-title" id="t_grp_birth">A. Birth Doses (Select any one date — BCG-0, OPV-0 & HepB-0 auto-sync to the same date)</div>
+      <div class="dose-grid-3">
+        <div class="form-group">
+          <label id="t_lbl_bcg0">BCG-0 Date</label>
+          <input type="date" id="inBcg0" onchange="onBirthDateChange('bcg0')">
+          <span class="dose-hint" id="t_hint_birth1">Auto-syncs OPV-0 & HepB-0</span>
+        </div>
+        <div class="form-group">
+          <label id="t_lbl_opv0">OPV-0 Date</label>
+          <input type="date" id="inOpv0" onchange="onBirthDateChange('opv0')">
+          <span class="dose-hint" id="t_hint_birth2">Auto-syncs BCG-0 & HepB-0</span>
+        </div>
+        <div class="form-group">
+          <label id="t_lbl_hepb0">HepB-0 Date</label>
+          <input type="date" id="inHepb0" onchange="onBirthDateChange('hepb0')">
+          <span class="dose-hint" id="t_hint_birth3">Auto-syncs BCG-0 & OPV-0</span>
+        </div>
+      </div>
+
+      <div class="dose-group-title" id="t_grp_opv123">B. OPV / DPT / HepB Series (Select separate dates for 1, 2 & 3)</div>
+      <div class="dose-grid-3">
+        <div class="form-group">
+          <label id="t_lbl_opv1">1. OPV-1, DPT-1, HepB-1 Date</label>
+          <input type="date" id="inOpv1" onchange="updateLiveCalc()">
+        </div>
+        <div class="form-group">
+          <label id="t_lbl_opv2">2. OPV-2, DPT-2, HepB-2 Date</label>
+          <input type="date" id="inOpv2" onchange="updateLiveCalc()">
+        </div>
+        <div class="form-group">
+          <label id="t_lbl_opv3">3. OPV-3, DPT-3, HepB-3 Date</label>
+          <input type="date" id="inOpv3" onchange="updateLiveCalc()">
+        </div>
+      </div>
+
+      <div class="dose-group-title" id="t_grp_mvit">C. Measles & Vitamin A (Select either date — both auto-sync to the same date)</div>
+      <div class="dose-grid-2">
+        <div class="form-group">
+          <label id="t_lbl_measles">Measles Dose Date</label>
+          <input type="date" id="inMeasles" onchange="onMeaslesVitChange('measles')">
+          <span class="dose-hint" id="t_hint_mvit1">Auto-syncs Vitamin A</span>
+        </div>
+        <div class="form-group">
+          <label id="t_lbl_vita">Vitamin A Dose Date</label>
+          <input type="date" id="inVitA" onchange="onMeaslesVitChange('vita')">
+          <span class="dose-hint" id="t_hint_mvit2">Auto-syncs Measles</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Auto-Calculation Preview -->
+    <div class="calc-box">
+      <span><span id="t_calc_status">Immunization Status</span>: <strong id="prevStatus">Incomplete (₹0)</strong></span>
+      <span><span id="t_calc_rate">Fixed Rate</span>: ₹100</span>
+      <span class="calc-total"><span id="t_calc_rupees">Rupees</span>: ₹<span id="prevRupees">0</span></span>
+    </div>
+
+    <button type="button" class="btn" id="btnSubmit" onclick="saveEntry()">+ Add Entry</button>
+  </div>
+
+  <!-- Print Button -->
+  <button type="button" class="btn btn-print" id="btnPrint" onclick="window.print()">🖨️ Print Exact Form / Save PDF</button>
+
+  <!-- Easy-to-Read Saved Entries List -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; color: var(--primary-dark);" id="t_list_title">Saved Entries (0)</h3>
+      <button type="button" class="btn-clear-all" id="btnClearAll" onclick="clearAllEntries()">Clear All</button>
+    </div>
+
+    <div class="table-container">
+      <table class="screen-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th id="th_child">Child & Parent Details</th>
+            <th id="th_doses">1-Year Dose Dates</th>
+            <th id="th_amt">Rupees (₹)</th>
+            <th id="th_act">Action</th>
+          </tr>
+        </thead>
+        <tbody id="screenTableBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== 2. EXACT PRINTABLE FORMAT ==================== -->
+<div class="print-only-sheet" id="printSheetContainer"></div>
+
+<script>
+  const FIXED_INCENTIVE_RATE = 100;
+
+  const i18n = {
+    en: {
+      appTitle: "ASHA Incentive Provision for Full Immunization (1 Year) - 100 Rupees",
+      lblAsha: "ASHA Name",
+      lblSc: "S/C Name (Sub Centre)",
+      lblVillage: "Village Name",
+      lblMonth: "Month & Year",
+      cardTitle: "Add Child Immunization Entry (1 Year)",
+      cardTitleEdit: "Edit Child Immunization Entry (1 Year)",
+      lblCid: "1. Child ID",
+      lblDob: "2. Date of Birth",
+      lblMname: "3. Mother Name *",
+      lblFname: "4. Father Name",
+      grpBirth: "A. Birth Doses (Select any one date — BCG-0, OPV-0 & HepB-0 auto-sync to the same date)",
+      lblBcg0: "BCG-0 Date",
+      lblOpv0: "OPV-0 Date",
+      lblHepb0: "HepB-0 Date",
+      hintBirth1: "Auto-syncs OPV-0 & HepB-0",
+      hintBirth2: "Auto-syncs BCG-0 & HepB-0",
+      hintBirth3: "Auto-syncs BCG-0 & OPV-0",
+      grpOpv123: "B. OPV / DPT / HepB Series (Select separate dates for 1, 2 & 3)",
+      lblOpv1: "1. OPV-1, DPT-1, HepB-1 Date",
+      lblOpv2: "2. OPV-2, DPT-2, HepB-2 Date",
+      lblOpv3: "3. OPV-3, DPT-3, HepB-3 Date",
+      grpMvit: "C. Measles & Vitamin A (Select either date — both auto-sync to the same date)",
+      lblMeasles: "Measles Dose Date",
+      lblVitA: "Vitamin A Dose Date",
+      hintMvit1: "Auto-syncs Vitamin A",
+      hintMvit2: "Auto-syncs Measles",
+      calcStatus: "Status",
+      calcRate: "Fixed Rate",
+      calcRupees: "Rupees",
+      statusFull: "Fully Immunized (1 Year)",
+      statusPartial: "Pending Doses",
+      btnAdd: "+ Add Entry",
+      btnUpdate: "✓ Update Entry",
+      btnPrint: "🖨️ Print Exact Form / Save PDF",
+      listTitle: "Saved Entries",
+      btnClearAll: "Clear All",
+      thChild: "Child & Parent Details",
+      thDoses: "1-Year Dose Dates",
+      thAmt: "Rupees (₹)",
+      thAct: "Action",
+      alertName: "Please enter the Mother's name."
+    },
+    or: {
+      appTitle: "୧ ବର୍ଷ ଶିଶୁ ସମ୍ପୂର୍ଣ୍ଣ ଟୀକାକରଣ ପାଇଁ ଆଶା ପ୍ରୋତ୍ସାହନ ଫର୍ମ (₹୧୦୦)",
+      lblAsha: "ଆଶାଙ୍କ ନାମ (ASHA Name)",
+      lblSc: "ସ୍ୱାସ୍ଥ୍ୟ ଉପକେନ୍ଦ୍ର ନାମ (S/C Name)",
+      lblVillage: "ଗ୍ରାମର ନାମ (Village)",
+      lblMonth: "ମାସ ଓ ବର୍ଷ (Month & Year)",
+      cardTitle: "ନୂଆ ୧ ବର୍ଷ ଶିଶୁ ଟୀକାକରଣ ତଥ୍ୟ ଯୋଡ଼ନ୍ତୁ",
+      cardTitleEdit: "ତଥ୍ୟ ସଂଶୋଧନ କରନ୍ତୁ (Edit Entry)",
+      lblCid: "୧. ଶିଶୁ ID (Child ID)",
+      lblDob: "୨. ଜନ୍ମ ତାରିଖ (Date of Birth)",
+      lblMname: "୩. ମାଆଙ୍କ ନାମ (Mother Name) *",
+      lblFname: "୪. ବାପାଙ୍କ ନାମ (Father Name)",
+      grpBirth: "A. ଜନ୍ମ ସମୟ ଟୀକା (ଯେକୌଣସି ଗୋଟିଏ ତାରିଖ ବାଛନ୍ତୁ — BCG-0, OPV-0 ଓ HepB-0 ସମାନ ହେବ)",
+      lblBcg0: "BCG-0 ତାରିଖ",
+      lblOpv0: "OPV-0 ତାରିଖ",
+      lblHepb0: "HepB-0 ତାରିଖ",
+      hintBirth1: "OPV-0 ଓ HepB-0 ସମାନ ହେବ",
+      hintBirth2: "BCG-0 ଓ HepB-0 ସମାନ ହେବ",
+      hintBirth3: "BCG-0 ଓ OPV-0 ସମାନ ହେବ",
+      grpOpv123: "B. OPV / DPT / HepB ଡୋଜ୍ ତାରିଖ (୧, ୨ ଓ ୩ ପାଇଁ ଅଲଗା ତାରିଖ ବାଛନ୍ତୁ)",
+      lblOpv1: "୧. OPV-1, DPT-1, HepB-1 ତାରିଖ",
+      lblOpv2: "୨. OPV-2, DPT-2, HepB-2 ତାରିଖ",
+      lblOpv3: "୩. OPV-3, DPT-3, HepB-3 ତାରିଖ",
+      grpMvit: "C. Measles ଓ Vitamin A (ଯେକୌଣସି ଗୋଟିଏ ତାରିଖ ବାଛନ୍ତୁ — ଉଭୟ ସମାନ ହେବ)",
+      lblMeasles: "Measles ତାରିଖ",
+      lblVitA: "Vitamin A ତାରିଖ",
+      hintMvit1: "Vitamin A ସମାନ ହେବ",
+      hintMvit2: "Measles ସମାନ ହେବ",
+      calcStatus: "ସ୍ଥିତି",
+      calcRate: "ସ୍ଥିର ହାର",
+      calcRupees: "ଟଙ୍କା (Rupees)",
+      statusFull: "ସମ୍ପୂର୍ଣ୍ଣ ଟୀକାକରଣ (୧ ବର୍ଷ)",
+      statusPartial: "ଡୋଜ୍ ବାକି ଅଛି",
+      btnAdd: "+ ତଥ୍ୟ ଯୋଡ଼ନ୍ତୁ (Add Entry)",
+      btnUpdate: "✓ ତଥ୍ୟ ଅପଡେଟ୍ କରନ୍ତୁ",
+      btnPrint: "🖨️ ଅସଲି ଫର୍ମ ପ୍ରିଣ୍ଟ୍ / PDF କରନ୍ତୁ",
+      listTitle: "ସେଭ୍ ହୋଇଥିବା ତାଲିକା",
+      btnClearAll: "ସବୁ ଲିଭାନ୍ତୁ",
+      thChild: "ଶିଶୁ ଓ ପିତାମାତା ବିବରଣୀ",
+      thDoses: "୧ ବର୍ଷ ଟୀକା ତାରିଖ",
+      thAmt: "ଟଙ୍କା (₹)",
+      thAct: "କାର୍ଯ୍ୟ",
+      alertName: "ଦୟାକରି ମାଆଙ୍କ ନାମ ଲେଖନ୍ତୁ ।"
+    }
+  };
+
+  let currentLang = localStorage.getItem('form3_lang') || 'en';
+  let entries = JSON.parse(localStorage.getItem('form3_1yr_entries_v1')) || [];
+  const now = new Date();
+  const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+  let meta = JSON.parse(localStorage.getItem('form3_1yr_meta_v1')) || {
+    asha: 'Minati Sahoo',
+    sc: 'Brahmeswar patna',
+    village: 'Hata sahi',
+    monthYear: currentYearMonth
+  };
+
+  function onBirthDateChange(source) {
+    const bcgEl = document.getElementById('inBcg0');
+    const opv0El = document.getElementById('inOpv0');
+    const hepb0El = document.getElementById('inHepb0');
+
+    let val = '';
+    if (source === 'bcg0') val = bcgEl.value;
+    else if (source === 'opv0') val = opv0El.value;
+    else if (source === 'hepb0') val = hepb0El.value;
+
+    bcgEl.value = val;
+    opv0El.value = val;
+    hepb0El.value = val;
+    updateLiveCalc();
+  }
+
+  function onMeaslesVitChange(source) {
+    const measlesEl = document.getElementById('inMeasles');
+    const vitAEl = document.getElementById('inVitA');
+
+    let val = '';
+    if (source === 'measles') val = measlesEl.value;
+    else if (source === 'vita') val = vitAEl.value;
+
+    measlesEl.value = val;
+    vitAEl.value = val;
+    updateLiveCalc();
+  }
+
+  function getDoseValuesFromDom() {
+    const birthDate =
+      document.getElementById('inBcg0').value ||
+      document.getElementById('inOpv0').value ||
+      document.getElementById('inHepb0').value || '';
+
+    const opv1 = document.getElementById('inOpv1').value || '';
+    const opv2 = document.getElementById('inOpv2').value || '';
+    const opv3 = document.getElementById('inOpv3').value || '';
+
+    const measlesVitDate =
+      document.getElementById('inMeasles').value ||
+      document.getElementById('inVitA').value || '';
+
+    return {
+      bcg0: birthDate,
+      opv0: birthDate,
+      hepb0: birthDate,
+      opv1,
+      opv2,
+      opv3,
+      measles: measlesVitDate,
+      vitA: measlesVitDate
+    };
+  }
+
+  function evaluateEntry(doses) {
+    const hasBirth = Boolean(doses.bcg0 && doses.opv0 && doses.hepb0);
+    const hasOpv123 = Boolean(doses.opv1 && doses.opv2 && doses.opv3);
+    const hasMeaslesVit = Boolean(doses.measles && doses.vitA);
+    const isComplete = hasBirth && hasOpv123 && hasMeaslesVit;
+    return {
+      isComplete,
+      rupees: isComplete ? FIXED_INCENTIVE_RATE : 0
+    };
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('form3_lang', lang);
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    document.getElementById('btnOr').classList.toggle('active', lang === 'or');
+
+    const t = i18n[lang];
+    document.getElementById('t_app_title').innerText = t.appTitle;
+    document.getElementById('t_lbl_asha').innerText = t.lblAsha;
+    document.getElementById('t_lbl_sc').innerText = t.lblSc;
+    document.getElementById('t_lbl_village').innerText = t.lblVillage;
+    document.getElementById('t_lbl_month').innerText = t.lblMonth;
+    document.getElementById('t_card_title').innerText = document.getElementById('editId').value ? t.cardTitleEdit : t.cardTitle;
+    document.getElementById('t_lbl_cid').innerText = t.lblCid;
+    document.getElementById('t_lbl_dob').innerText = t.lblDob;
+    document.getElementById('t_lbl_mname').innerText = t.lblMname;
+    document.getElementById('t_lbl_fname').innerText = t.lblFname;
+    document.getElementById('t_grp_birth').innerText = t.grpBirth;
+    document.getElementById('t_lbl_bcg0').innerText = t.lblBcg0;
+    document.getElementById('t_lbl_opv0').innerText = t.lblOpv0;
+    document.getElementById('t_lbl_hepb0').innerText = t.lblHepb0;
+    document.getElementById('t_hint_birth1').innerText = t.hintBirth1;
+    document.getElementById('t_hint_birth2').innerText = t.hintBirth2;
+    document.getElementById('t_hint_birth3').innerText = t.hintBirth3;
+    document.getElementById('t_grp_opv123').innerText = t.grpOpv123;
+    document.getElementById('t_lbl_opv1').innerText = t.lblOpv1;
+    document.getElementById('t_lbl_opv2').innerText = t.lblOpv2;
+    document.getElementById('t_lbl_opv3').innerText = t.lblOpv3;
+    document.getElementById('t_grp_mvit').innerText = t.grpMvit;
+    document.getElementById('t_lbl_measles').innerText = t.lblMeasles;
+    document.getElementById('t_lbl_vita').innerText = t.lblVitA;
+    document.getElementById('t_hint_mvit1').innerText = t.hintMvit1;
+    document.getElementById('t_hint_mvit2').innerText = t.hintMvit2;
+    document.getElementById('t_calc_status').innerText = t.calcStatus;
+    document.getElementById('t_calc_rate').innerText = t.calcRate;
+    document.getElementById('t_calc_rupees').innerText = t.calcRupees;
+    document.getElementById('btnSubmit').innerText = document.getElementById('editId').value ? t.btnUpdate : t.btnAdd;
+    document.getElementById('btnPrint').innerText = t.btnPrint;
+    document.getElementById('btnClearAll').innerText = t.btnClearAll;
+    document.getElementById('th_child').innerText = t.thChild;
+    document.getElementById('th_doses').innerText = t.thDoses;
+    document.getElementById('th_amt').innerText = t.thAmt;
+    document.getElementById('th_act').innerText = t.thAct;
+    updateLiveCalc();
+    renderAll();
+  }
+
+  function loadMeta() {
+    document.getElementById('metaAsha').value = meta.asha || 'Minati Sahoo';
+    document.getElementById('metaSc').value = meta.sc || 'Brahmeswar patna';
+    document.getElementById('metaVillage').value = meta.village || 'Hata sahi';
+    document.getElementById('metaMonthYear').value = meta.monthYear || currentYearMonth;
+  }
+
+  function saveMeta() {
+    meta = {
+      asha: document.getElementById('metaAsha').value.trim(),
+      sc: document.getElementById('metaSc').value.trim(),
+      village: document.getElementById('metaVillage').value.trim(),
+      monthYear: document.getElementById('metaMonthYear').value
+    };
+    localStorage.setItem('form3_1yr_meta_v1', JSON.stringify(meta));
+    renderPrintSheet();
+  }
+
+  function updateLiveCalc() {
+    const doses = getDoseValuesFromDom();
+    const { isComplete, rupees } = evaluateEntry(doses);
+    const t = i18n[currentLang];
+
+    document.getElementById('prevStatus').innerText = isComplete ? t.statusFull : t.statusPartial;
+    document.getElementById('prevRupees').innerText = rupees;
+  }
+
+  function formatDateDDMMYY(isoStr) {
+    if (!isoStr) return '';
+    const parts = isoStr.split('-');
+    if (parts.length !== 3) return isoStr;
+    return `${parts[2]}/${parts[1]}/${parts[0].slice(2)}`;
+  }
+
+  function saveEntry() {
+    const motherName = document.getElementById('inMotherName').value.trim();
+    if (!motherName) {
+      alert(i18n[currentLang].alertName);
+      return;
+    }
+
+    const childId = document.getElementById('inChildId').value.trim();
+    const dob = document.getElementById('inDob').value;
+    const fatherName = document.getElementById('inFatherName').value.trim();
+    const doses = getDoseValuesFromDom();
+    const { rupees } = evaluateEntry(doses);
+    const editId = document.getElementById('editId').value;
+
+    const record = {
+      id: editId ? Number(editId) : Date.now(),
+      childId,
+      dob,
+      motherName,
+      fatherName,
+      ...doses,
+      rupees
+    };
+
+    if (editId) {
+      entries = entries.map(e => e.id === Number(editId) ? record : e);
+      document.getElementById('editId').value = '';
+    } else {
+      entries.push(record);
+    }
+
+    localStorage.setItem('form3_1yr_entries_v1', JSON.stringify(entries));
+    resetInputs();
+    setLang(currentLang);
+  }
+
+  function resetInputs() {
+    document.getElementById('editId').value = '';
+    document.getElementById('inChildId').value = '';
+    document.getElementById('inDob').value = '';
+    document.getElementById('inMotherName').value = '';
+    document.getElementById('inFatherName').value = '';
+    document.getElementById('inBcg0').value = '';
+    document.getElementById('inOpv0').value = '';
+    document.getElementById('inHepb0').value = '';
+    document.getElementById('inOpv1').value = '';
+    document.getElementById('inOpv2').value = '';
+    document.getElementById('inOpv3').value = '';
+    document.getElementById('inMeasles').value = '';
+    document.getElementById('inVitA').value = '';
+    updateLiveCalc();
+  }
+
+  function editEntry(id) {
+    const item = entries.find(e => e.id === id);
+    if (!item) return;
+
+    const birthDate = item.bcg0 || item.opv0 || item.hepb0 || '';
+    const measlesVitDate = item.measles || item.vitA || '';
+
+    document.getElementById('editId').value = item.id;
+    document.getElementById('inChildId').value = item.childId || '';
+    document.getElementById('inDob').value = item.dob || '';
+    document.getElementById('inMotherName').value = item.motherName || '';
+    document.getElementById('inFatherName').value = item.fatherName || '';
+    document.getElementById('inBcg0').value = birthDate;
+    document.getElementById('inOpv0').value = birthDate;
+    document.getElementById('inHepb0').value = birthDate;
+    document.getElementById('inOpv1').value = item.opv1 || '';
+    document.getElementById('inOpv2').value = item.opv2 || '';
+    document.getElementById('inOpv3').value = item.opv3 || '';
+    document.getElementById('inMeasles').value = measlesVitDate;
+    document.getElementById('inVitA').value = measlesVitDate;
+
+    updateLiveCalc();
+    setLang(currentLang);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function deleteEntry(id) {
+    if (confirm(currentLang === 'or' ? 'ଏହି ତଥ୍ୟ ଲିଭାଇବାକୁ ଚାହୁଁଛନ୍ତି କି?' : 'Delete this entry?')) {
+      entries = entries.filter(e => e.id !== id);
+      localStorage.setItem('form3_1yr_entries_v1', JSON.stringify(entries));
+      renderAll();
+    }
+  }
+
+  function clearAllEntries() {
+    if (confirm(currentLang === 'or' ? 'ସମସ୍ତ ତଥ୍ୟ ଲିଭାଇବାକୁ ନିଶ୍ଚିତ କି?' : 'Clear all saved entries?')) {
+      entries = [];
+      localStorage.setItem('form3_1yr_entries_v1', JSON.stringify(entries));
+      renderAll();
+    }
+  }
+
+  function renderAll() {
+    renderScreenTable();
+    renderPrintSheet();
+  }
+
+  function renderScreenTable() {
+    const tbody = document.getElementById('screenTableBody');
+    tbody.innerHTML = '';
+    document.getElementById('t_list_title').innerText = `${i18n[currentLang].listTitle} (${entries.length})`;
+
+    entries.forEach((e, idx) => {
+      const birthDate = e.bcg0 || e.opv0 || e.hepb0 || '';
+      const mvDate = e.measles || e.vitA || '';
+      const doseSummary = [
+        birthDate ? `Birth (BCG-0/OPV-0/HepB-0): ${formatDateDDMMYY(birthDate)}` : '',
+        e.opv1 ? `1st (OPV/DPT/HepB-1): ${formatDateDDMMYY(e.opv1)}` : '',
+        e.opv2 ? `2nd (OPV/DPT/HepB-2): ${formatDateDDMMYY(e.opv2)}` : '',
+        e.opv3 ? `3rd (OPV/DPT/HepB-3): ${formatDateDDMMYY(e.opv3)}` : '',
+        mvDate ? `Measles/Vit-A: ${formatDateDDMMYY(mvDate)}` : ''
+      ].filter(Boolean).join(' | ') || '-';
+
+      const rowRupees = evaluateEntry(e).rupees;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${idx + 1}</td>
+        <td><strong>${e.motherName}</strong><br><small style="color:#64748b;">Father: ${e.fatherName || '-'} | ID: ${e.childId || '-'} | DOB: ${formatDateDDMMYY(e.dob) || '-'}</small></td>
+        <td>${doseSummary}</td>
+        <td><strong style="color:#2f855a;">₹${rowRupees}</strong></td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn-edit" onclick="editEntry(${e.id})">✎</button>
+          <button type="button" class="btn-del" onclick="deleteEntry(${e.id})">✕</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderPrintSheet() {
+    const container = document.getElementById('printSheetContainer');
+    let monthName = '';
+    let yearStr = '';
+    if (meta.monthYear) {
+      const [y, m] = meta.monthYear.split('-');
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      monthName = d.toLocaleString('en-US', { month: 'long' }).toUpperCase();
+      yearStr = y;
+    }
+
+    const rowsPerPage = 12;
+    const totalPages = Math.max(1, Math.ceil(entries.length / rowsPerPage));
+    let pagesHtml = '';
+
+    let grandTotal = 0;
+    entries.forEach(e => {
+      grandTotal += evaluateEntry(e).rupees;
+    });
+
+    for (let p = 0; p < totalPages; p++) {
+      const startIdx = p * rowsPerPage;
+      let rowsHtml = '';
+
+      for (let r = 0; r < rowsPerPage; r++) {
+        const globalIdx = startIdx + r;
+        const item = entries[globalIdx];
+        if (item) {
+          const birthDate = item.bcg0 || item.opv0 || item.hepb0 || '';
+          const mvDate = item.measles || item.vitA || '';
+          const itemRupees = evaluateEntry(item).rupees;
+
+          rowsHtml += `
+            <tr>
+              <td>${globalIdx + 1}</td>
+              <td>${item.childId || ''}</td>
+              <td class="left-align">${item.motherName || ''}</td>
+              <td class="left-align">${item.fatherName || ''}</td>
+              <td>${formatDateDDMMYY(item.dob)}</td>
+              <td>${formatDateDDMMYY(birthDate)}</td>
+              <td>${formatDateDDMMYY(birthDate)}</td>
+              <td>${formatDateDDMMYY(birthDate)}</td>
+              <td>${formatDateDDMMYY(item.opv1)}</td>
+              <td>${formatDateDDMMYY(item.opv2)}</td>
+              <td>${formatDateDDMMYY(item.opv3)}</td>
+              <td>${formatDateDDMMYY(mvDate)}</td>
+              <td>${formatDateDDMMYY(mvDate)}</td>
+              <td><strong>${itemRupees}</strong></td>
+            </tr>
+          `;
+        } else {
+          rowsHtml += `
+            <tr>
+              <td>${globalIdx + 1}</td>
+              <td></td><td></td><td></td><td></td><td></td><td></td>
+              <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+          `;
+        }
+      }
+
+      const isLastPage = (p === totalPages - 1);
+
+      pagesHtml += `
+        <div style="${p > 0 ? 'page-break-before: always;' : ''}">
+          <div class="p-main-title">ASHA INCENTIVE PROVISION FOR FULL IMMUNIZATION (1 YEAR) - 100 RUPEES</div>
+
+          <div class="p-meta-row">
+            <div>ASHA NAME: <span class="p-meta-field" style="min-width:175px;">${meta.asha || ''}</span></div>
+            <div>S/C NAME: <span class="p-meta-field" style="min-width:170px;">${meta.sc || ''}</span></div>
+            <div>MONTH: <span class="p-meta-field" style="min-width:105px;">${monthName}</span></div>
+            <div>YEAR: <span class="p-meta-field" style="min-width:65px;">${yearStr}</span></div>
+          </div>
+
+          <table class="exact-print-table">
+            <colgroup>
+              <col style="width:3.8%;">
+              <col style="width:7.5%;">
+              <col style="width:12.5%;">
+              <col style="width:11%;">
+              <col style="width:7.5%;">
+              <col style="width:6.8%;">
+              <col style="width:6.8%;">
+              <col style="width:6.8%;">
+              <col style="width:8.2%;">
+              <col style="width:8.2%;">
+              <col style="width:8.2%;">
+              <col style="width:6.2%;">
+              <col style="width:6.2%;">
+              <col style="width:5.6%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>SL<br>NO</th>
+                <th>CHILD ID</th>
+                <th>MOTHER NAME</th>
+                <th>FATHER NAME</th>
+                <th>DATE OF<br>BIRTH</th>
+                <th>BCG-0<br>DATE</th>
+                <th>OPV-0<br>DATE</th>
+                <th>HEPB-0<br>DATE</th>
+                <th>OPV-1,<br>1,HEPB-1<br>DATE</th>
+                <th>OPV-2,<br>2,HEPB-2<br>DATE</th>
+                <th>OPV-3,<br>3,HEPB-3<br>DATE</th>
+                <th>MEASLES<br>DOSE<br>DATE</th>
+                <th>VITAMIN<br>A DOSE<br>DATE</th>
+                <th>RUPEES</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+              <tr>
+                <td colspan="13" style="text-align:right; font-weight:bold; padding-right:10px;">TOTAL</td>
+                <td><strong>${isLastPage && entries.length > 0 ? grandTotal : ''}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="p-cert-line">
+            This is to certify that, ASHA Name <span class="p-underline" style="min-width:210px;">${meta.asha || ''}</span>
+            village <span class="p-underline" style="min-width:170px;">${meta.village || ''}</span>
+            get Rs. <span class="p-underline" style="min-width:110px;">${entries.length > 0 ? grandTotal : ''}</span>
+            for Full Immunization.
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = pagesHtml;
+  }
+
+  // Initialize
+  loadMeta();
+  updateLiveCalc();
+  setLang(currentLang);
+</script>
+</body>
+</html>
