@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHA Incentives for Booster Payment</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700&display=swap');
+
+  :root {
+    --primary: #2b6cb0;
+    --primary-dark: #1a365d;
+    --bg: #f7fafc;
+    --card: #ffffff;
+    --text: #2d3748;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, 'Noto Sans Oriya', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* ==================== SCREEN ENTRY UI ==================== */
+  .screen-ui {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .header-card {
+    text-align: center;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 18px;
+  }
+
+  .top-bar-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    background: #edf2f7;
+    padding: 4px;
+    border-radius: 8px;
+    gap: 4px;
+  }
+
+  .lang-btn {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: #4a5568;
+    font-size: 0.9rem;
+  }
+
+  .lang-btn.active {
+    background: var(--primary);
+    color: white;
+  }
+
+  h1.app-title {
+    font-size: 1.25rem;
+    color: var(--primary-dark);
+    margin: 0;
+    text-align: left;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #4a5568;
+  }
+
+  input, select {
+    padding: 11px 12px;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    outline: none;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--primary);
+  }
+
+  input[readonly] {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+  }
+
+  .card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 18px;
+  }
+
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .form-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .booster-box {
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .calc-box {
+    background: #ebf8ff;
+    border: 2px solid #90cdf4;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: bold;
+    color: var(--primary-dark);
+  }
+
+  .btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: white;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(43, 108, 176, 0.2);
+  }
+
+  .btn:active { transform: scale(0.99); }
+  .btn-print { background-color: #2f855a; margin-bottom: 16px; }
+  .btn-clear-all {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table.screen-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+  }
+
+  table.screen-table th, table.screen-table td {
+    border: 1px solid #cbd5e0;
+    padding: 9px 10px;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+
+  table.screen-table th {
+    background-color: #edf2f7;
+    font-size: 0.85rem;
+  }
+
+  .btn-del {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .btn-edit {
+    background: #3182ce;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 4px;
+  }
+
+  /* ==================== EXACT PRINT FORMAT ==================== */
+  .print-only-sheet {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: #000000 !important;
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+    .screen-ui {
+      display: none !important;
+    }
+    .print-only-sheet {
+      display: block !important;
+      width: 100%;
+    }
+    .p-main-title {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      margin: 0 0 12px 0;
+      text-transform: uppercase;
+    }
+    table.exact-print-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    table.exact-print-table th,
+    table.exact-print-table td {
+      border: 1px solid #000000;
+      padding: 4px 5px;
+      font-size: 10px;
+      vertical-align: middle;
+      text-align: center;
+      word-wrap: break-word;
+      color: #000;
+    }
+    table.exact-print-table th {
+      font-weight: bold;
+      line-height: 1.25;
+      background-color: #ffffff !important;
+      padding: 6px 4px;
+    }
+    table.exact-print-table td {
+      height: 29px;
+    }
+    table.exact-print-table td.left-align {
+      text-align: left;
+      padding-left: 7px;
+    }
+    .p-sig-row {
+      margin-top: 34px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      font-size: 11px;
+      font-weight: bold;
+      color: #000;
+    }
+    .p-sig-block {
+      text-align: center;
+      min-width: 220px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. EASY-TO-READ SCREEN UI ==================== -->
+<div class="screen-ui">
+
+  <!-- Header -->
+  <div class="header-card">
+    <div class="top-bar-flex">
+      <h1 class="app-title" id="t_app_title">ASHA INCENTIVES FOR BOOSTER PAYMENT</h1>
+      <div class="lang-toggle">
+        <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+        <button type="button" class="lang-btn" id="btnOr" onclick="setLang('or')">ଓଡ଼ିଆ (Odia)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Child Entry Card -->
+  <div class="card">
+    <h3 style="margin-top:0; color: var(--primary-dark);" id="t_card_title">Add Booster Payment Entry</h3>
+    <input type="hidden" id="editId" value="">
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label id="t_lbl_cname">1. Name of the Child</label>
+        <input type="text" id="inChildName" placeholder="Enter Name of the Child">
+      </div>
+      <div class="form-group">
+        <label id="t_lbl_pname">2. Name of parents (Same as Mother's Name)</label>
+        <input type="text" id="inParentsName" placeholder="Enter Mother's Name (Name of parents)">
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label id="t_lbl_dob">3. Date of Birth of Child</label>
+        <input type="date" id="inDob" onchange="updateLiveCalc()">
+      </div>
+      <div class="form-group">
+        <label id="t_lbl_age">4. Age of Child (Constant)</label>
+        <input type="text" id="inAge" value="5 Years" readonly>
+      </div>
+    </div>
+
+    <div class="booster-box">
+      <div class="form-group">
+        <label id="t_lbl_booster_date">5. Booster administration</label>
+        <input type="date" id="inBoosterDate" onchange="updateLiveCalc()">
+      </div>
+    </div>
+
+    <!-- Live Status Preview -->
+    <div class="calc-box">
+      <span><span id="t_calc_status">Status</span>: <strong id="prevStatus">Pending</strong></span>
+      <span><span id="t_calc_age_badge">Age of Child</span>: <strong>5 Years</strong></span>
+    </div>
+
+    <button type="button" class="btn" id="btnSubmit" onclick="saveEntry()">+ Add Entry</button>
+  </div>
+
+  <!-- Print Button -->
+  <button type="button" class="btn btn-print" id="btnPrint" onclick="savePdfDirectly()">Save PDF</button>
+
+  <!-- Easy-to-Read Saved Entries List -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; color: var(--primary-dark);" id="t_list_title">Saved Entries (0)</h3>
+      <button type="button" class="btn-clear-all" id="btnClearAll" onclick="clearAllEntries()">Clear All</button>
+    </div>
+
+    <div class="table-container">
+      <table class="screen-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th id="th_child">Name of the Child & Parents</th>
+            <th id="th_dob">Date of Birth of Child</th>
+            <th id="th_age">Age of Child</th>
+            <th id="th_bdate">Booster administration</th>
+            <th id="th_act">Action</th>
+          </tr>
+        </thead>
+        <tbody id="screenTableBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== 2. EXACT PRINTABLE FORMAT ==================== -->
+<div class="print-only-sheet" id="printSheetContainer"></div>
+
+<script>
+  const CONSTANT_AGE_EN = "5 Years";
+  const CONSTANT_AGE_OR = "୫ ବର୍ଷ (5 Years)";
+
+  const i18n = {
+    en: {
+      appTitle: "ASHA INCENTIVES FOR BOOSTER PAYMENT",
+      cardTitle: "Add Booster Payment Entry",
+      cardTitleEdit: "Edit Booster Payment Entry",
+      lblCname: "1. Name of the Child",
+      lblPname: "2. Name of parents (Same as Mother's Name)",
+      lblDob: "3. Date of Birth of Child",
+      lblAge: "4. Age of Child (Constant)",
+      lblBoosterDate: "5. Booster administration",
+      calcStatus: "Status",
+      calcAgeBadge: "Age of Child",
+      statusAdministered: "Booster Administered",
+      statusPending: "Pending Date",
+      ageValue: CONSTANT_AGE_EN,
+      btnAdd: "+ Add Entry",
+      btnUpdate: "✓ Update Entry",
+      btnPrint: "Save PDF",
+      listTitle: "Saved Entries",
+      btnClearAll: "Clear All",
+      thChild: "Name of the Child & Parents",
+      thDob: "Date of Birth of Child",
+      thAge: "Age of Child",
+      thBdate: "Booster administration",
+      thAct: "Action"
+    },
+    or: {
+      appTitle: "ବୁଷ୍ଟର ପ୍ରଦାନ ପାଇଁ ଆଶା ପ୍ରୋତ୍ସାହନ ତାଲିକା",
+      cardTitle: "ନୂଆ ବୁଷ୍ଟର ତଥ୍ୟ ଯୋଡ଼ନ୍ତୁ",
+      cardTitleEdit: "ତଥ୍ୟ ସଂଶୋଧନ କରନ୍ତୁ (Edit Entry)",
+      lblCname: "୧. ଶିଶୁର ନାମ (Name of the Child)",
+      lblPname: "୨. ପିତାମାତାଙ୍କ ନାମ (Mother's Name)",
+      lblDob: "୩. ଶିଶୁର ଜନ୍ମ ତାରିଖ (Date of Birth of Child)",
+      lblAge: "୪. ଶିଶୁର ବୟସ (ସ୍ଥିର / Constant)",
+      lblBoosterDate: "୫. ବୁଷ୍ଟର ପ୍ରଦାନ ତାରିଖ (Booster administration)",
+      calcStatus: "ସ୍ଥିତି",
+      calcAgeBadge: "ଶିଶୁର ବୟସ",
+      statusAdministered: "ବୁଷ୍ଟର ଦିଆଯାଇଛି",
+      statusPending: "ତାରିଖ ବାକି ଅଛି",
+      ageValue: CONSTANT_AGE_OR,
+      btnAdd: "+ ତଥ୍ୟ ଯୋଡ଼ନ୍ତୁ (Add Entry)",
+      btnUpdate: "✓ ତଥ୍ୟ ଅପଡେଟ୍ କରନ୍ତୁ",
+      btnPrint: "Save PDF",
+      listTitle: "ସେଭ୍ ହୋଇଥିବା ତାଲିକା",
+      btnClearAll: "ସବୁ ଲିଭାନ୍ତୁ",
+      thChild: "ଶିଶୁ ଓ ପିତାମାତାଙ୍କ ନାମ",
+      thDob: "ଶିଶୁର ଜନ୍ମ ତାରିଖ",
+      thAge: "ଶିଶୁର ବୟସ",
+      thBdate: "ବୁଷ୍ଟର ପ୍ରଦାନ ତାରିଖ",
+      thAct: "କାର୍ଯ୍ୟ"
+    }
+  };
+
+  let currentLang = localStorage.getItem('form4_booster_lang') || 'en';
+  let entries = JSON.parse(localStorage.getItem('form4_booster_entries_v3')) || [];
+
+  function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('form4_booster_lang', lang);
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    document.getElementById('btnOr').classList.toggle('active', lang === 'or');
+
+    const t = i18n[lang];
+    document.getElementById('t_app_title').innerText = t.appTitle;
+    document.getElementById('t_card_title').innerText = document.getElementById('editId').value ? t.cardTitleEdit : t.cardTitle;
+    document.getElementById('t_lbl_cname').innerText = t.lblCname;
+    document.getElementById('t_lbl_pname').innerText = t.lblPname;
+    document.getElementById('t_lbl_dob').innerText = t.lblDob;
+    document.getElementById('t_lbl_age').innerText = t.lblAge;
+    document.getElementById('inAge').value = t.ageValue;
+    document.getElementById('t_lbl_booster_date').innerText = t.lblBoosterDate;
+    document.getElementById('t_calc_status').innerText = t.calcStatus;
+    document.getElementById('t_calc_age_badge').innerText = t.calcAgeBadge;
+    document.getElementById('btnSubmit').innerText = document.getElementById('editId').value ? t.btnUpdate : t.btnAdd;
+    document.getElementById('btnPrint').innerText = t.btnPrint;
+    document.getElementById('btnClearAll').innerText = t.btnClearAll;
+    document.getElementById('th_child').innerText = t.thChild;
+    document.getElementById('th_dob').innerText = t.thDob;
+    document.getElementById('th_age').innerText = t.thAge;
+    document.getElementById('th_bdate').innerText = t.thBdate;
+    document.getElementById('th_act').innerText = t.thAct;
+    updateLiveCalc();
+    renderAll();
+  }
+
+  function updateLiveCalc() {
+    const boosterDate = document.getElementById('inBoosterDate').value;
+    const t = i18n[currentLang];
+    document.getElementById('prevStatus').innerText = boosterDate ? t.statusAdministered : t.statusPending;
+  }
+
+  function formatDateDDMMYY(isoStr) {
+    if (!isoStr) return '';
+    const parts = isoStr.split('-');
+    if (parts.length !== 3) return isoStr;
+    return `${parts[2]}/${parts[1]}/${parts[0].slice(2)}`;
+  }
+
+  function syncParentsNameWithMother() {
+    const parentsEl = document.getElementById('inParentsName');
+    const motherEl = document.getElementById('inMotherName');
+    const childEl = document.getElementById('inChildName');
+    if (parentsEl && motherEl && motherEl.value.trim()) {
+      parentsEl.value = motherEl.value.trim();
+    } else if (parentsEl && childEl && !parentsEl.dataset.manualEdit) {
+      parentsEl.value = childEl.value;
+    }
+  }
+
+  function saveEntry() {
+    const childName = document.getElementById('inChildName').value.trim();
+    const motherEl = document.getElementById('inMotherName');
+    const rawParents = document.getElementById('inParentsName').value.trim();
+    const parentsName = rawParents || (motherEl ? motherEl.value.trim() : '');
+    const dob = document.getElementById('inDob').value;
+    const boosterDate = document.getElementById('inBoosterDate').value;
+    const editId = document.getElementById('editId').value;
+
+    const record = {
+      id: editId ? Number(editId) : Date.now(),
+      childName,
+      motherName: parentsName,
+      parentsName,
+      dob,
+      age: CONSTANT_AGE_EN,
+      boosterDate
+    };
+
+    if (editId) {
+      entries = entries.map(e => e.id === Number(editId) ? record : e);
+      document.getElementById('editId').value = '';
+    } else {
+      entries.push(record);
+    }
+
+    localStorage.setItem('form4_booster_entries_v3', JSON.stringify(entries));
+    resetInputs();
+    setLang(currentLang);
+  }
+
+  function resetInputs() {
+    document.getElementById('editId').value = '';
+    document.getElementById('inChildName').value = '';
+    document.getElementById('inParentsName').value = '';
+    document.getElementById('inDob').value = '';
+    document.getElementById('inAge').value = i18n[currentLang].ageValue;
+    document.getElementById('inBoosterDate').value = '';
+    updateLiveCalc();
+  }
+
+  function editEntry(id) {
+    const item = entries.find(e => e.id === id);
+    if (!item) return;
+
+    const resolvedParent = item.parentsName || item.motherName || '';
+    document.getElementById('editId').value = item.id;
+    document.getElementById('inChildName').value = item.childName || '';
+    document.getElementById('inParentsName').value = resolvedParent;
+    document.getElementById('inDob').value = item.dob || '';
+    document.getElementById('inAge').value = i18n[currentLang].ageValue;
+    document.getElementById('inBoosterDate').value = item.boosterDate || '';
+
+    updateLiveCalc();
+    setLang(currentLang);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function deleteEntry(id) {
+    if (confirm(currentLang === 'or' ? 'ଏହି ତଥ୍ୟ ଲିଭାଇବାକୁ ଚାହୁଁଛନ୍ତି କି?' : 'Delete this entry?')) {
+      entries = entries.filter(e => e.id !== id);
+      localStorage.setItem('form4_booster_entries_v3', JSON.stringify(entries));
+      renderAll();
+    }
+  }
+
+  function clearAllEntries() {
+    if (confirm(currentLang === 'or' ? 'ସମସ୍ତ ତଥ୍ୟ ଲିଭାଇବାକୁ ନିଶ୍ଚିତ କି?' : 'Clear all saved entries?')) {
+      entries = [];
+      localStorage.setItem('form4_booster_entries_v3', JSON.stringify(entries));
+      renderAll();
+    }
+  }
+
+  function renderAll() {
+    renderScreenTable();
+    renderPrintSheet();
+  }
+
+  function renderScreenTable() {
+    const tbody = document.getElementById('screenTableBody');
+    tbody.innerHTML = '';
+    document.getElementById('t_list_title').innerText = `${i18n[currentLang].listTitle} (${entries.length})`;
+
+    entries.forEach((e, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${idx + 1}</td>
+        <td><strong>${e.childName || '-'}</strong><br><small style="color:#64748b;">Parents / Mother: ${e.parentsName || e.motherName || '-'}</small></td>
+        <td>${formatDateDDMMYY(e.dob) || '-'}</td>
+        <td>${i18n[currentLang].ageValue}</td>
+        <td>${formatDateDDMMYY(e.boosterDate) || '-'}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn-edit" onclick="editEntry(${e.id})">✎</button>
+          <button type="button" class="btn-del" onclick="deleteEntry(${e.id})">✕</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderPrintSheet() {
+    const container = document.getElementById('printSheetContainer');
+    const rowsPerPage = 10;
+    const totalPages = Math.max(1, Math.ceil(entries.length / rowsPerPage));
+    let pagesHtml = '';
+
+    for (let p = 0; p < totalPages; p++) {
+      const startIdx = p * rowsPerPage;
+      let rowsHtml = '';
+
+      for (let r = 0; r < rowsPerPage; r++) {
+        const globalIdx = startIdx + r;
+        const item = entries[globalIdx];
+        if (item) {
+          rowsHtml += `
+            <tr>
+              <td>${globalIdx + 1}</td>
+              <td class="left-align">${item.childName || ''}</td>
+              <td class="left-align">${item.parentsName || item.motherName || ''}</td>
+              <td>${formatDateDDMMYY(item.dob)}</td>
+              <td>5 Years</td>
+              <td>${formatDateDDMMYY(item.boosterDate)}</td>
+            </tr>
+          `;
+        } else {
+          rowsHtml += `
+            <tr>
+              <td>${globalIdx + 1}</td>
+              <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+          `;
+        }
+      }
+
+      pagesHtml += `
+        <div style="${p > 0 ? 'page-break-before: always;' : ''}">
+          <div class="p-main-title">ASHA INCENTIVES FOR BOOSTER PAYMENT</div>
+
+          <table class="exact-print-table">
+            <colgroup>
+              <col style="width:8%;">
+              <col style="width:24%;">
+              <col style="width:23%;">
+              <col style="width:16%;">
+              <col style="width:13%;">
+              <col style="width:16%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>sl no</th>
+                <th>Name of the Child</th>
+                <th>Name of parents</th>
+                <th>Date of Birth of Child</th>
+                <th>Age of Child</th>
+                <th>Booster<br>administration</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+
+          <div class="p-sig-row">
+            <div class="p-sig-block">
+              <div>Signature of ASHA</div>
+            </div>
+            <div class="p-sig-block">
+              <div>Signature of ANM</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = pagesHtml;
+  }
+
+  // Initialize
+  updateLiveCalc();
+  setLang(currentLang);
+
+  const PDF_FOLDER_NAME = "5year";
+
+  function getCurrentMonthYearMMMYY() {
+    const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const d = new Date();
+    const mmm = months[d.getMonth()];
+    const yy = String(d.getFullYear()).slice(-2);
+    return `${mmm}-${yy}`;
+  }
+
+  function getMotherFullNameForFile() {
+    const motherInput = document.getElementById('inParentsName') || document.getElementById('inMotherName');
+    const lastEntry = Array.isArray(entries) && entries.length > 0 ? entries[entries.length - 1] : null;
+    const rawName =
+      (motherInput && motherInput.value.trim()) ||
+      (lastEntry && (lastEntry.parentsName || lastEntry.motherName || lastEntry.childName)) ||
+      'Mother';
+    return rawName.replace(/[\\/:*?"<>|]+/g, '').trim() || 'Mother';
+  }
+
+  function buildSavePdfFileName() {
+    return `${getCurrentMonthYearMMMYY()}_${getMotherFullNameForFile()}_${PDF_FOLDER_NAME}`;
+  }
+
+  function savePdfDirectly() {
+    if (typeof renderPrintSheet === 'function') {
+      renderPrintSheet();
+    }
+    const originalTitle = document.title;
+    const fileBaseName = buildSavePdfFileName();
+    document.title = fileBaseName;
+
+    let restored = false;
+    const restoreTitle = () => {
+      if (restored) return;
+      restored = true;
+      document.title = originalTitle;
+      window.removeEventListener('afterprint', restoreTitle);
+    };
+
+    window.addEventListener('afterprint', restoreTitle);
+    window.print();
+    setTimeout(restoreTitle, 1500);
+  }
+
+</script>
+</body>
+</html>
